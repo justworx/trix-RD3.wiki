@@ -1,8 +1,9 @@
 
 # Trix Basics
 
-The `trix` package is a python programming library with a great set of
-features that can help you produce powerful applications.
+The `trix` package is a python programming library. It has been 
+tested in python versions 2.7.12 and 3.5.2 on a Linux operating
+system.
 
 The package is released under the GNU Affero General Public License. 
 Please be sure you understand the license agreement before using this
@@ -11,7 +12,7 @@ Public License along with the `trix` python package or software that
 includes it. If not, see: <https://www.gnu.org/licenses/>.
 
 
-## Style Guide
+## Documentation Style Guide
 
 It's important to write documentation using markdown that strictly
 adheres to the `trix` wiki style guide. Doing so will help insure the
