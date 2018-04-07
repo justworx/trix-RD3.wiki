@@ -5,11 +5,14 @@ bu/
 *.bu
 *.bu.md
 
+# experimental/under construction
 x/
 x.*
 *.x.*
 */x/*
 
+# holding for some other reason
 _/
+
 
 
