@@ -1,0 +1,15 @@
+
+
+# temporary backups
+bu/
+*.bu
+*.bu.md
+
+x/
+x.*
+*.x.*
+*/x/*
+
+_/
+
+
