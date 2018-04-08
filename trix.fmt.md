@@ -1,14 +1,14 @@
 
 # trix.fmt
 
-The `fmt` module defines classes whose instances format strings. 
-Constructor params are stored and used to customize formatting when 
-their `format` or `output` methods are called. 
+The `fmt` module defines classes whose instances format data as 
+strings. Constructor parameters are stored and used to customize 
+formatting when their `format` or `output` methods are called. 
 
 All classes in the `fmt` package are based on the `fmt.FormatBase`
 class, which defines the `output` method and some useful properties
 for accessing arguments and keyword-args given to the constructor.
-The `output` method relies on a subclass to format given text before
+The `output` method relies on a subclass to format given data before
 printing it, as `FormatBase` has no `format` method of its own.
 
 There's also a `NoFormat` class, which casts input as a string before
@@ -30,7 +30,7 @@ The `JSON_ENCODE` constant is the default encoding used to format json
 text, and is used when no 'encoding' kwarg is specified.
 
 The `FORMAT_SEP` is used by `Grid` objects (and `List` objects, when
-they have a vertical title column. It is the default spacing between 
+they have a vertical title column). It is the default spacing between 
 columns, and like JSON_INDENT it defaults to two spaces.
 
 
