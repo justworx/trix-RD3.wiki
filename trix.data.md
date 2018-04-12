@@ -116,8 +116,10 @@ from trix.data.database import *
 db = Database("test.sqlite3")
 db.open()
 db.execute('create table Test (a,b,c)')
+db.execute('insert into Test values (1, 2, 3)')
+db.execute('insert into Test values ("a","b","c")')
 
-c = db.execute('insert into Text values (1, 2, 3)')
+c = db.execute("select * from Test")
 c.fetchone()
 c.fetchall()
 
