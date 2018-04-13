@@ -188,6 +188,71 @@ print(s.scanto('d'))
 ```
 
 
+###### Using ScanQuery
+
+The scan.scanquery module lets you query the unicode database for
+characters that match some selection criteria.
+
+The `scanquery.query()` function is intended to help us find the 
+information we need to build efficient scanning methods.
+
+The idea is to select character info (eg., category, props, etc...) 
+matching keyword argument specifications.
+
+KWARGS:
+ * select : A list of `charinfo` properties to select.
+            Eg, select="char numeric decimal digit" 
+ * blocks : A list of blocks to query. 
+            Eg, blocks=['Basic Latin', 'Gothic']
+ * where  : A callable object that returns True for objects that 
+            should be selected, else False.
+            Eg, where=lambda c: c.numeric != None
+ 
+ * text   : The `text` kwarg may be specified instead of 'blocks'
+            to query info from a given string (or other iterable).
+            Eg, text="Text I'm having trouble parsing!" 
+
+Either `blocks` or `text` may be specified, not both. If neither is
+specified, all characters from all blocks are checked for matches.
+
+```python3
+from trix.data.scan.scanquery import *
+query(
+    select="block char numeric decimal digit",
+    blocks=['Basic Latin', 'Gothic'],
+    where =lambda c: c.num != None 
+  )
+
+```
+
+The complete list of property names is:
+    [
+      'char', 'c', 'block', 'bidi', 'bidirectional', 'bracket', 'cat', 
+      'category', 'num', 'numeric', 'dec', 'decimal', 'dig', 'digit',
+      'name', 'props', 'properties','bidiname','catname', 'ord'
+    ]
+
+Several of these are aliases (a space-saving measure for lambdas):
+ - bidi = bidirectional
+ - cat = category
+ - char = c
+ - dec = decimal
+ - dig = digit
+ - num = numeric
+ - props = properties
+
+The "ord" value is thrown in to the scanner; it doesn't have a 
+corresponding method in `charinfo`. (Maybe I should add that.)
 
 
+NOTE:
+Looking up "properties" is now quite a bit faster. It takes my
+poor old computer 4-5 seconds to get through all the codepoints.
+
+```python3
+
+from trix.data.scan.scanquery import *
+query(select = "block ord bidi cat props")
+
+```
 
