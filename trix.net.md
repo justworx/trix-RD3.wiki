@@ -87,6 +87,15 @@ Use the `url.open` method to load a webpage.
 from trix.net import url
 u = url.open("https://example.com/")
 u.charset
-u.content
+r = u.reader(mode='r')
+r.readline()
+
+#
+# Note:
+#  - Content is stored in a `Buffer` object, so all `Reader` methods
+#    are available.
+#
+r.seek(0)
+r.readline()
 
 ```
