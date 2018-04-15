@@ -256,3 +256,39 @@ query(select = "block ord bidi cat props")
 
 ```
 
+If you have a specific set of characters you want to learn more about,
+use the 'text' keyword instead of 'blocks'.
+
+```python3
+from trix.data.scan.scanquery import *
+query(
+  text="/\\|", 
+  select="char bidi bidiname cat catname name props"
+)
+```
+
+This one looks for pattern syntax with bidi and cat like "/". Because
+neither blocks nor text is specified, it searches all characters.
+
+```python3
+from trix.data.scan.scanquery import *
+query(
+  select="block char bidi cat name props",
+  where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
+)
+
+```
+
+Look for every "SOLIDUS". Note that not all codepoints have a value
+for 'name', so we need to check that name exists.
+
+```python3
+from trix.data.scan.scanquery import *
+query(
+  select="block ord char name props",
+  where=lambda c: c.name and ("SOLIDUS" in c.name)
+)
+
+```
+
+
