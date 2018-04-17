@@ -6,10 +6,14 @@ storage, and analysis.
 
  * extraction - `cursor`, `scan`
  * storage    - `database`
- * analysis   - `param`
+ * analysis   - `param`, `udata`
 
 The `cursor.Cursor` class is great for reading data, typically 
 "line-by-line", but it can work with nearly any data type.
+
+The `param.Param` class defines a set of abbreviated methods for use
+in tight spaces such as lambdas that select and/or massage data for
+`Cursor` and `pdq.Query` objects.
 
 The `scan` package is under construction and currently has only a few
 features, but it's already useful for quickly accessing extended 
@@ -19,9 +23,8 @@ Though a bit complicated at first sight, the `database` module is
 actually easy to master. It allows data storage and access using any
 DB-API-2 dbms.
 
-The `param.Param` class defines a set of abbreviated methods for use
-in tight spaces such as lambdas that select and/or massage data for
-`Cursor` and `pdq.Query` objects.
+The `udata` module provides access to additional unicode data that's
+not provided by python's `unicodedata` module.
 
 
 #### Chain, Param, and, Cursor
@@ -131,7 +134,7 @@ c.fetchall()
 The `data.udata` package defines a `udata` class with classmethods
 that provide access to extended data from the Unicode Database. This
 extra data is used by other packages to provide expanded understanding
-of character qualities.
+of unicode data.
 
 
 ```python3
@@ -157,75 +160,44 @@ udata.properties("c")
 ```
 
 
-#### The `scan` Package
-
-The `data.scan` package defines two classes that may be useful for
-examining text. The `charinfo` class is an iterator that provides
-information on the various properties and attributes of unicode
-characters. The `Scanner` class provides a useful interface for 
-working with strings of unicode text.
-
-The `Scanner.cc` property loads the next character from the data
-being scanned, and `Scanner.c` holds the current character - the
-character last loaded by calling `Scanner.cc`.
-
-The `Scanner.scanto()` method collects characters (escaping those 
-prefixed with the escape character, a single backslash character
-defined as `Scanner.Escape`). A string is returned, starting with
-the next character and ending at the character before the next
-occurrance of the argument character given to `scanto()`.
+###### udata.query
 
 
-```python3
-from trix.data.scan import Scanner
-s = Scanner("Abcdefg!\n")
-
-print(s.cc)
-print(s.c)
-
-print(s.scanto('d'))
-
-```
-
-
-###### Using ScanQuery
-
-The scan.scanquery module lets you query the unicode database for
-characters that match some selection criteria.
-
-The `scanquery.query()` function is intended to help us find the 
-information we need to build efficient scanning methods.
+The `udata.query()` method lets you query the unicode database for
+codepoints that match selection criteria. It's intended to help us 
+find the information we need to build efficient scanning methods.
 
 The idea is to select character info (eg., category, props, etc...) 
 matching keyword argument specifications.
 
 KWARGS:
- * select : A list of `charinfo` properties to select.
-            Eg, select="char numeric decimal digit" 
+ * select : A list of `charinfo` properties to select for display.
+            Eg, select="char numeric decimal digit properties" 
  * blocks : A list of blocks to query. 
             Eg, blocks=['Basic Latin', 'Gothic']
- * where  : A callable object that returns True for objects that 
-            should be selected, else False.
-            Eg, where=lambda c: c.numeric != None
+ * where  : A callable object that receives a `charinfo` object and
+            returns `True` for objects that should be selected.
+            Eg, where=lambda ci: ci.numeric != None
  
  * text   : The `text` kwarg may be specified instead of 'blocks'
             to query info from a given string (or other iterable).
-            Eg, text="Text I'm having trouble parsing!" 
+            Eg, text="I'm having trouble parsing this text!" 
 
 Either `blocks` or `text` may be specified, not both. If neither is
 specified, all characters from all blocks are checked for matches.
 
 ```python3
-from trix.data.scan.scanquery import *
+from trix.data.data.udata import *
 query(
     select="block char numeric decimal digit",
     blocks=['Basic Latin', 'Gothic'],
-    where =lambda c: c.num != None 
+    where =lambda ci: ci.num != None 
   )
 
 ```
 
 The complete list of property names is:
+
     [
       'char', 'c', 'block', 'bidi', 'bidirectional', 'bracket', 'cat', 
       'category', 'num', 'numeric', 'dec', 'decimal', 'dig', 'digit',
@@ -234,25 +206,27 @@ The complete list of property names is:
 
 Several of these are aliases (a space-saving measure for lambdas):
  - bidi = bidirectional
- - cat = category
+ - cat  = category
  - char = c
- - dec = decimal
- - dig = digit
- - num = numeric
+ - dec  = decimal
+ - dig  = digit
+ - num  = numeric
  - props = properties
 
-The "ord" value is thrown in to the scanner; it doesn't have a 
-corresponding method in `charinfo`. (Maybe I should add that.)
-
-
 NOTE:
-Looking up "properties" is now quite a bit faster. It takes my
-poor old computer 4-5 seconds to get through all the codepoints.
+Looking up "properties" is relatively slow, so it should be the last
+specified if there are more than one selection criteria in a 'where'
+callable. For example, if you're looking for characters with the
+"White_Space" property, you might check for a bidi value of "WS" 
+before checking that "White_Space" is in the properties list.
 
 ```python3
 
-from trix.data.scan.scanquery import *
-query(select = "block ord bidi cat props")
+from trix.data.udata import *
+udata.query(
+	select='ord char bidi bidiname cat catname props',
+	where=lambda ci: ci.bidi=='WS' and 'White_Space' in ci.props
+)
 
 ```
 
@@ -260,7 +234,7 @@ If you have a specific set of characters you want to learn more about,
 use the 'text' keyword instead of 'blocks'.
 
 ```python3
-from trix.data.scan.scanquery import *
+from trix.data.data.udata import *
 query(
   text="/\\|", 
   select="char bidi bidiname cat catname name props"
@@ -271,7 +245,7 @@ This one looks for pattern syntax with bidi and cat like "/". Because
 neither blocks nor text is specified, it searches all characters.
 
 ```python3
-from trix.data.scan.scanquery import *
+from trix.data.data.udata import *
 query(
   select="block char bidi cat name props",
   where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
@@ -283,12 +257,136 @@ Look for every "SOLIDUS". Note that not all codepoints have a value
 for 'name', so we need to check that name exists.
 
 ```python3
-from trix.data.scan.scanquery import *
+from trix.data.data.udata import *
 query(
   select="block ord char name props",
   where=lambda c: c.name and ("SOLIDUS" in c.name)
 )
 
 ```
+
+
+
+
+#### The `scan` Package
+
+The `data.scan` package defines the `Scanner` class, which provides a 
+useful interface for working with strings of unicode text.
+
+
+```python3
+from trix.data.scan import Scanner
+s = Scanner("Abcdefg!\n")
+
+print(s.c)
+print(s.cc)
+
+print(s.scanto('f'))
+
+```
+
+
+#### `Scanner`
+
+The `Scanner` class scans unicode text. Its features may be helpful
+when parsing text.
+
+To create a Scanner, pass an iterable that generates codepoints.
+
+```python3
+from trix.data.scan.x_scan import *
+s = Scanner("csv, 'foo, ok?', bar")
+
+```
+
+
+###### properties
+
+The `Scanner` class provides two properties for accessing codepoints
+from the input iterator.
+ 
+ 1. The `cc` property returns a charinfo object loaded with the next
+    codepoint from the iterable text given to the constructor.
+ 
+ 2. The `c` property, returns a charinfo object loaded with the 
+    current codepoint. However, if `next` has not yet been called
+    - that is, if the current codepoint is `None` - then `c` will 
+    call it automatically and return the first codepoint. Subsequent 
+    calls to `c` return the current codepoint.
+
+These methods may be called in any order.
+
+
+###### charinfo
+
+The `c` and `cc` properties returns a `charinfo` object, which  
+providess a set of informative properties related to the codepoint it
+currently holds.
+
+Read the `charinfo` help for details.
+
+```python3
+from trix.data.scan.x_scan import *
+help(charinfo)
+
+```
+
+###### scanning codepoints
+
+The `charinfo` class provides the property `c`, which returns the 
+current codepoint.
+
+```python3
+from trix.data.scan.x_scan import *
+s = Scanner("Abc 123\n")
+
+s.c.c  # returns 'A', the first codepoint 
+s.c.c  # keeps returning 'A' until the iterator advances
+s.cc.c # moves forward by one codepoint and return the new value
+s.c.c  # returns the current codepoint until the iterator advances
+
+```
+
+
+###### callback selection
+
+The root of the `Scanner` class functionality is in methods that rely
+on callback functions to scan through codepoints.
+
+
+###### ignore
+
+The `ignore` method passes all characters that match the criteria
+specified by a given callback executable. It stops on the codepoint
+following the last match.
+
+```python3
+from trix.data.scan.x_scan import *
+s = Scanner("Abc 123\n")
+s.ignore(lambda ci: ci.c in "Abc")
+
+# s.ignore stops on the next character that does NOT match the
+# callback function's criteria, so use 's.c' to access the charinfo.
+s.cc.c
+s.cc.c
+
+```
+
+
+###### collect
+
+The `collect` method collects all characters that match the criteria
+specified by a given callback executable. It stops on the codepoint
+following the last match.
+
+```python3
+from trix.data.scan.x_scan import *
+s = Scanner("Abc 123\n")
+s.collect(lambda ci: ci.cat in ['Ll', 'Lu', 'Nd'])
+s.ignore(lambda ci: ci.cat == 'Zs')
+s.collect(lambda ci: ci.cat in ['Ll', 'Lu', 'Nd'])
+
+```
+
 
 
