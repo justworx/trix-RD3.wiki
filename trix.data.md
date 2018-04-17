@@ -188,7 +188,7 @@ specified, all characters from all blocks are checked for matches.
 
 ```python3
 from trix.data.data.udata import *
-query(
+udata.query(
     select="block char numeric decimal digit",
     blocks=['Basic Latin', 'Gothic'],
     where =lambda ci: ci.num != None 
@@ -235,7 +235,7 @@ use the 'text' keyword instead of 'blocks'.
 
 ```python3
 from trix.data.data.udata import *
-query(
+udata.query(
   text="/\\|", 
   select="char bidi bidiname cat catname name props"
 )
@@ -246,21 +246,20 @@ neither blocks nor text is specified, it searches all characters.
 
 ```python3
 from trix.data.data.udata import *
-query(
+udata.query(
   select="block char bidi cat name props",
   where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
 )
 
 ```
 
-Look for every "SOLIDUS". Note that not all codepoints have a value
-for 'name', so we need to check that name exists.
+Look for every "SOLIDUS".
 
 ```python3
 from trix.data.data.udata import *
-query(
+udata.query(
   select="block ord char name props",
-  where=lambda c: c.name and ("SOLIDUS" in c.name)
+  where=lambda c: "SOLIDUS" in c.name
 )
 
 ```
