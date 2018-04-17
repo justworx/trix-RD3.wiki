@@ -294,7 +294,7 @@ when parsing text.
 To create a Scanner, pass an iterable that generates codepoints.
 
 ```python3
-from trix.data.scan.x_scan import *
+from trix.data.scan import *
 s = Scanner("csv, 'foo, ok?', bar")
 
 ```
@@ -326,7 +326,7 @@ currently holds.
 Read the `charinfo` help for details.
 
 ```python3
-from trix.data.scan.x_scan import *
+from trix.data.scan import *
 help(charinfo)
 
 ```
@@ -337,7 +337,7 @@ The `charinfo` class provides the property `c`, which returns the
 current codepoint.
 
 ```python3
-from trix.data.scan.x_scan import *
+from trix.data.scan import *
 s = Scanner("Abc 123\n")
 
 s.c.c  # returns 'A', the first codepoint 
@@ -361,7 +361,7 @@ specified by a given callback executable. It stops on the codepoint
 following the last match.
 
 ```python3
-from trix.data.scan.x_scan import *
+from trix.data.scan import *
 s = Scanner("Abc 123\n")
 s.ignore(lambda ci: ci.c in "Abc")
 
@@ -380,7 +380,7 @@ specified by a given callback executable. It stops on the codepoint
 following the last match.
 
 ```python3
-from trix.data.scan.x_scan import *
+from trix.data.scan import *
 s = Scanner("Abc 123\n")
 s.collect(lambda ci: ci.cat in ['Ll', 'Lu', 'Nd'])
 s.ignore(lambda ci: ci.cat == 'Zs')
