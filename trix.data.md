@@ -187,7 +187,7 @@ Either `blocks` or `text` may be specified, not both. If neither is
 specified, all characters from all blocks are checked for matches.
 
 ```python3
-from trix.data.data.udata import *
+from trix.data.udata import *
 udata.query(
     select="block char numeric decimal digit",
     blocks=['Basic Latin', 'Gothic'],
@@ -245,7 +245,7 @@ This one looks for pattern syntax with bidi and cat like "/". Because
 neither blocks nor text is specified, it searches all characters.
 
 ```python3
-from trix.data.data.udata import *
+from trix.data.udata import *
 udata.query(
   select="block char bidi cat name props",
   where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
@@ -256,7 +256,7 @@ udata.query(
 Look for every "SOLIDUS".
 
 ```python3
-from trix.data.data.udata import *
+from trix.data.udata import *
 udata.query(
   select="block ord char name props",
   where=lambda c: "SOLIDUS" in c.name
