@@ -234,7 +234,7 @@ If you have a specific set of characters you want to learn more about,
 use the 'text' keyword instead of 'blocks'.
 
 ```python3
-from trix.data.data.udata import *
+from trix.data.udata import *
 udata.query(
   text="/\\|", 
   select="char bidi bidiname cat catname name props"
