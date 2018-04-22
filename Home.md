@@ -11,6 +11,56 @@ software. You should have received a copy of the GNU Affero General
 Public License along with the `trix` python package or software that 
 includes it. If not, see: <https://www.gnu.org/licenses/>.
 
+    
+    The `trix` package is still in the "rough draft" stage. There
+    may be many undiscovered bugs. There's no code in the package
+    that is beyond the possibility of change.
+    
+That said, there are currently many useful features that I feel are
+at least relatively stable. I hope this documentation will help make 
+them useful to you.
+
+
+
+## Package Contents
+
+The `trix` package is organized into six subpackages:
+
+**trix.app**
+The `trix.app` subpackage is new. It contains a plugin system for
+handling commands given on the command line. There's much more planned
+for `trix.app`, but that must come later.
+
+**[trix.data](https://github.com/justworx/trix/wiki/trix.data)**
+The `trix.data` subpackage contains modules and packages related to
+storing, parsing, and otherwise using data.
+
+**[trix.fmt](https://github.com/justworx/trix/wiki/trix.fmt)**
+The `trix.data` subpackage is all about printing data in a format by
+humans. It features JSON and Grid display formats, and some useful
+and interesting additional features.
+
+**[trix.fs](https://github.com/justworx/trix/wiki/trix.fs)**
+The `trix.data` subpackage implements features related to the file
+system - in particular, it provides a standardized method of reading 
+and writing of text with a variety of file types.
+
+**[trix.net](https://github.com/justworx/trix/wiki/trix.net)**
+The `trix.data` subpackage is mainly geared toward socket connections,
+and implements `Connect`, `Server`, and a variety of server `Handler`
+classes, as well as a simple "trix-style" interface to `url.open`.
+
+**[trix.util](https://github.com/justworx/trix/wiki/trix.util)**
+The `trix.data` subpackage is packed with a variety of unrelated
+features that don't exactly fall into any of the above categories.
+
+
+
+## "How To" Tutorials
+
+ * [How to query the unicode database](how-to-query-udata.md)
+
+
 
 ## Documentation Style Guide
 
