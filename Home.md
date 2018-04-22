@@ -36,9 +36,9 @@ The `trix.data` subpackage contains modules and packages related to
 storing, parsing, and otherwise using data.
 
 **[trix.fmt](https://github.com/justworx/trix/wiki/trix.fmt)**
-The `trix.data` subpackage is all about printing data in a format by
-humans. It features JSON and Grid display formats, and some useful
-and interesting additional features.
+The `trix.data` subpackage is all about formatting data as text. It 
+features JSON and Grid-like display formats for humans, as well as
+some machine-readable formating for portability.
 
 **[trix.fs](https://github.com/justworx/trix/wiki/trix.fs)**
 The `trix.data` subpackage implements features related to the file
@@ -51,7 +51,7 @@ and implements `Connect`, `Server`, and a variety of server `Handler`
 classes, as well as a simple "trix-style" interface to `url.open`.
 
 **[trix.util](https://github.com/justworx/trix/wiki/trix.util)**
-The `trix.data` subpackage is packed with a variety of unrelated
+The `trix.util` subpackage is packed with a variety of unrelated
 features that don't exactly fall into any of the above categories.
 
 
