@@ -1,7 +1,7 @@
 
 # Querying Unicode Data
 
-The udata.query feature can be of great help in understanding and
+The `udata.query` feature can be of great help in understanding and
 using the unicode database to its full potential. The `udata.query()`
 classmethod accepts keyword arguments that let you specify the
 information you need and the codepoints you need it from, and displays
@@ -83,13 +83,13 @@ udata.query(text="Test!", select="ord char bidi bidiname cat catname")
 
 ```
 
-ORD   CHAR  BIDI  BIDINAME       CAT  CATNAME
-0x54  'T'   L     Left_To_Right  Lu   Uppercase_Letter
-0x65  'e'   L     Left_To_Right  Ll   Lowercase_Letter
-0x73  's'   L     Left_To_Right  Ll   Lowercase_Letter
-0x74  't'   L     Left_To_Right  Ll   Lowercase_Letter
-0x21  '!'   ON    Other_Neutral  Po   Other_Punctuation
-qtime: 0.000691
+    ORD   CHAR  BIDI  BIDINAME       CAT  CATNAME
+    0x54  'T'   L     Left_To_Right  Lu   Uppercase_Letter
+    0x65  'e'   L     Left_To_Right  Ll   Lowercase_Letter
+    0x73  's'   L     Left_To_Right  Ll   Lowercase_Letter
+    0x74  't'   L     Left_To_Right  Ll   Lowercase_Letter
+    0x21  '!'   ON    Other_Neutral  Po   Other_Punctuation
+    qtime: 0.000691
 
 
 
@@ -501,29 +501,29 @@ udata.query(
 
 ```
 
-ORD      CHAR  BIDI  BIDINAME          CAT  CATNAME            NAME
-0x2C     ','   CS    Common_Separator  Po   Other_Punctuation  COMMA
-0x55D    '՝'   L     Left_To_Right     Po   Other_Punctuation  ARMENIAN COMMA
-0x60C    '،'   CS    Common_Separator  Po   Other_Punctuation  ARABIC COMMA
-0x7F8    '߸'   ON    Other_Neutral     Po   Other_Punctuation  NKO COMMA
-0x1363   '፣'   L     Left_To_Right     Po   Other_Punctuation  ETHIOPIC COMMA
-0x1802   '᠂'   ON    Other_Neutral     Po   Other_Punctuation  MONGOLIAN COMMA
-0x1808   '᠈'   ON    Other_Neutral     Po   Other_Punctuation  MONGOLIAN MANCHU COMMA
-0x2E32   '⸲'   ON    Other_Neutral     Po   Other_Punctuation  TURNED COMMA
-0x2E34   '⸴'   ON    Other_Neutral     Po   Other_Punctuation  RAISED COMMA
-0x2E41   '⹁'   ON    Other_Neutral     Po   Other_Punctuation  REVERSED COMMA
-0x3001   '、'  ON    Other_Neutral     Po   Other_Punctuation  IDEOGRAPHIC COMMA
-0xA4FE   '꓾'   L     Left_To_Right     Po   Other_Punctuation  LISU PUNCTUATION COMMA
-0xA60D   '꘍'   ON    Other_Neutral     Po   Other_Punctuation  VAI COMMA
-0xA6F5   '꛵'   L     Left_To_Right     Po   Other_Punctuation  BAMUM COMMA
-0xFE10   '︐'  ON    Other_Neutral     Po   Other_Punctuation  PRESENTATION FORM FOR VERTICAL COMMA
-0xFE11   '︑'  ON    Other_Neutral     Po   Other_Punctuation  PRESENTATION FORM FOR VERTICAL IDEOGRAPHIC COMMA
-0xFE50   '﹐'   CS    Common_Separator  Po   Other_Punctuation  SMALL COMMA
-0xFE51   '﹑'  ON    Other_Neutral     Po   Other_Punctuation  SMALL IDEOGRAPHIC COMMA
-0xFF0C   '，'  CS    Common_Separator  Po   Other_Punctuation  FULLWIDTH COMMA
-0xFF64   '､'   ON    Other_Neutral     Po   Other_Punctuation  HALFWIDTH IDEOGRAPHIC COMMA
-0x1DA87  '𝪇'  L     Left_To_Right     Po   Other_Punctuation  SIGNWRITING COMMA
-qtime: 0.421459
+    ORD      CHAR  BIDI  BIDINAME          CAT  CATNAME            NAME
+    0x2C     ','   CS    Common_Separator  Po   Other_Punctuation  COMMA
+    0x55D    '՝'   L     Left_To_Right     Po   Other_Punctuation  ARMENIAN COMMA
+    0x60C    '،'   CS    Common_Separator  Po   Other_Punctuation  ARABIC COMMA
+    0x7F8    '߸'   ON    Other_Neutral     Po   Other_Punctuation  NKO COMMA
+    0x1363   '፣'   L     Left_To_Right     Po   Other_Punctuation  ETHIOPIC COMMA
+    0x1802   '᠂'   ON    Other_Neutral     Po   Other_Punctuation  MONGOLIAN COMMA
+    0x1808   '᠈'   ON    Other_Neutral     Po   Other_Punctuation  MONGOLIAN MANCHU COMMA
+    0x2E32   '⸲'   ON    Other_Neutral     Po   Other_Punctuation  TURNED COMMA
+    0x2E34   '⸴'   ON    Other_Neutral     Po   Other_Punctuation  RAISED COMMA
+    0x2E41   '⹁'   ON    Other_Neutral     Po   Other_Punctuation  REVERSED COMMA
+    0x3001   '、'  ON    Other_Neutral     Po   Other_Punctuation  IDEOGRAPHIC COMMA
+    0xA4FE   '꓾'   L     Left_To_Right     Po   Other_Punctuation  LISU PUNCTUATION COMMA
+    0xA60D   '꘍'   ON    Other_Neutral     Po   Other_Punctuation  VAI COMMA
+    0xA6F5   '꛵'   L     Left_To_Right     Po   Other_Punctuation  BAMUM COMMA
+    0xFE10   '︐'  ON    Other_Neutral     Po   Other_Punctuation  PRESENTATION FORM FOR VERTICAL COMMA
+    0xFE11   '︑'  ON    Other_Neutral     Po   Other_Punctuation  PRESENTATION FORM FOR VERTICAL IDEOGRAPHIC COMMA
+    0xFE50   '﹐'   CS    Common_Separator  Po   Other_Punctuation  SMALL COMMA
+    0xFE51   '﹑'  ON    Other_Neutral     Po   Other_Punctuation  SMALL IDEOGRAPHIC COMMA
+    0xFF0C   '，'  CS    Common_Separator  Po   Other_Punctuation  FULLWIDTH COMMA
+    0xFF64   '､'   ON    Other_Neutral     Po   Other_Punctuation  HALFWIDTH IDEOGRAPHIC COMMA
+    0x1DA87  '𝪇'  L     Left_To_Right     Po   Other_Punctuation  SIGNWRITING COMMA
+    qtime: 0.421459
 
 
 Finally, results indicate the set of real comma characters and exclude
