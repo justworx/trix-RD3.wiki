@@ -58,7 +58,7 @@ features that don't exactly fall into any of the above categories.
 
 ## "How To" Tutorials
 
- * [How to query the unicode database](how-to-query-udata.md)
+ * [How to query the unicode database](https://github.com/justworx/trix/wiki/how-to-query-udata.md)
 
 
 
