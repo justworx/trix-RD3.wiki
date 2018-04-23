@@ -87,6 +87,10 @@ udata.query(text="Test!", select="ord char bidi bidiname cat catname")
     0x21  '!'   ON    Other_Neutral  Po   Other_Punctuation
     qtime: 0.000691
 
+Notice that the column titles are different because this particular
+set of columns was requested (in this order) by the "select" keyword
+argument.
+
 
 More query examples will be given in the
 [Query Examples](https://github.com/justworx/trix/wiki/how-to-query-udata#query-examples)
