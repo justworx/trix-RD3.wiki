@@ -70,10 +70,6 @@ Several of these are aliases (a space-saving measure for lambdas):
     props = properties
 
 
-    More query examples will be given below, as time permits, but
-    first, an explaination of the `charinfo` class is in order.
-
-
 
 ###### Using the "text" keyword argument
 
@@ -91,6 +87,11 @@ udata.query(text="Test!", select="ord char bidi bidiname cat catname")
     0x21  '!'   ON    Other_Neutral  Po   Other_Punctuation
     qtime: 0.000691
 
+
+More query examples will be given in the
+[Query Examples](https://github.com/justworx/trix/wiki/how-to-query-udata#query-examples)
+section below, but first, an explaination of the `charinfo` class is 
+in order.
 
 
 ### charinfo
@@ -198,10 +199,8 @@ Here are some example queries to show various ways of using the
 udata.query() classmethod.
 
 
+**Select Arabic Digits**
 ```python3
-#
-# SELECT ARABIC DIGITS
-#
 from trix.data.udata import *
 udata.query(select="ord char dec name",
    blocks=[
@@ -239,10 +238,8 @@ udata.query(select="ord char dec name",
     >>>
 
 
+**Select Fraction Codepoints**
 ```python3
-#
-# SELECT FRACTION CODEPOINTS
-#
 from trix.data.udata import *
 udata.query(
   select="ord char num dig dec name",
@@ -288,10 +285,9 @@ underscore ("_").
 We'll start with an easy one. Underscore characters, it turns out, are
 pretty easy to identify. Start by querying some text:
 
+
+**Finding Underscores**
 ```python3
-#
-# FINDING "UNDERSCORES"
-#
 from trix.data.udata import *
 udata.query(
   text="_",
@@ -362,10 +358,8 @@ are actual commas (as opposed to modifiers, or characters with a comma
 somehow attached).
 
 
+**Finding Commas**
 ```python3
-#
-# FINDING COMMAS
-#
 from trix.data.udata import *
 udata.query(text=",", select="ord char bidi cat properties" )
 
@@ -378,10 +372,8 @@ udata.query(text=",", select="ord char bidi cat properties" )
 
 Based on that result, try a query checking bidi and cat matches...
 
+**Finding commas based on cat and bidi properties**
 ```python3
-#
-# Finding commas based on cat and bidi properties...
-#
 from trix.data.udata import *
 udata.query(
   select="ord char bidi cat props",
@@ -413,6 +405,8 @@ search in some ways while expanding it in others.
 
 
 # A Solution
+
+Finding a solution may take several steps, but don't give up!
 
 ```python3
 from trix.data.udata import *
@@ -501,6 +495,10 @@ udata.query(
 
 ```
 
+Finally, results indicate the set of real comma characters and exclude
+codepoints mixed with commas. 
+
+
     ORD      CHAR  BIDI  BIDINAME          CAT  CATNAME            NAME
     0x2C     ','   CS    Common_Separator  Po   Other_Punctuation  COMMA
     0x55D    '՝'   L     Left_To_Right     Po   Other_Punctuation  ARMENIAN COMMA
@@ -526,8 +524,7 @@ udata.query(
     qtime: 0.421459
 
 
-Finally, results indicate the set of real comma characters and exclude
-codepoints mixed with commas. Select codepoints with "COMMA" in the
+So the final result seems to be: Select codepoints with "COMMA" in the
 name and a category code of "Po".
 
 
