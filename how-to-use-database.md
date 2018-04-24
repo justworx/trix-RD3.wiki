@@ -18,27 +18,40 @@ Pass a config dict and/or kwargs with keys:
            triggered by the `Database.opq` and `Database.ops`
            methods.
 
-Alternately, `config` may be a file-based database's path with
-optional kwargs specifying the other params.
-    
 Alternately, `config` may be given as a file-based database's path 
 with optional kwargs specifying the other params.
 
+```python3
+    from trix.data.database import *
+    
+    # create and open a database
+    db = Database("simple.db")
+    db.open()
+		
+		# create the db structure
+		db.execute("create table Simple (aword)")
+		
+		# add a record
+		db.execute("insert into table
+    
+    # clean up
+    db.close()
+```
 
-#### Database Features
 
-The use of the `Database` object is much the same as the use of the
+# Why use `Database`?
+
+Clearly, the use of the `Database` object is similar to that of the
 DB-API-2 object it wraps. There's an `execute` method, `commit` and
 `rollback`, `open` and `close`, and several other features that match
-the names of DB-API-2 objects and perform at least roughly the same
-way.
+the names of DB-API-2 objects and are used in roughly the same way.
 
 The real purpose for this wrapper is in configuration for application
 use. The `Database` class, when shipped with a correct set of config
 file, can allow for user-selection of the various database management 
-system as sqlite3, mysql, etc...
+system such as sqlite3, mysql, etc...
 
-The key to this feature is in the "auto" and "sql" params. The example
+The benefit is in the "auto" and "sql" params. The example
 below may serve to give a rough idea of how this works.
 
 ```python3
@@ -53,13 +66,36 @@ below may serve to give a rough idea of how this works.
     db.open()
     
     # add some records
-    db.opq('add', [1,2,3])
-    db.opq('add', [4,5,6])
-    db.opq('add', [7,8,"nine!"])
+    db.con('insert into test values(1,2,3)') # the old way
+    db.opq('add', [4,5,6])                   # the new way
+    db.opq('add', [7,8,9])
     
-    # select and retreive the records
+    # select the records
     c = db.execute('select * from test')
     c.fetchone()
     c.fetchall()
+    
+    # clean up
+    db.close()
+
 ```
+
+
+# Config
+
+The "sql" keyword argument's dict is split into two parts:
+ 1. "create", for automatically creating a database on the first use
+ 2. "op", to store preconfigured queries for use by an application
+
+The "create" and "op" feature offer the benefit of removing query
+definitions from code. When placed in configuration files, a selection 
+of database management systems can be offered - one config file for
+each available DBMS. The end-user can then select from a list of 
+choices that best suit the environment on which your application will
+run.
+
+
+
+
+
 
