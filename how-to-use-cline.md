@@ -67,14 +67,15 @@ the help doc for your cline subclass.
 
 ```python3
 from .. import *
-class GreetEveryone(cline):
+class greetall(cline):
   """Send a cordial greeting to the entire planet."""
   
   def __init__(self):
-		print ("Hello, World!")
+    print ("Hello, World!")
 
 ```
 
 Note that the module defining command-line handlers must be placed 
-in the `trix.app.cline` subpackage.
+in the `trix.app.cline` subpackage, and that the module name and class
+name must match the command name.
 
