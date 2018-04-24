@@ -3,4 +3,5 @@
  * [How to use util.streams](https://github.com/justworx/trix/wiki/how-to-use-streams)
  * [How to use buffers](https://github.com/justworx/trix/wiki/how-to-use-buffer)
  * [How to use util.enchelp](https://github.com/justworx/trix/wiki/how-to-use-enchelp)
+ * [How to add command handlers](https://github.com/justworx/trix/wiki/how-to-use-cline)
 

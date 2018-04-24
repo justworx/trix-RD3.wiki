@@ -10,15 +10,14 @@ Please be sure you understand the license agreement before using this
 software. You should have received a copy of the GNU Affero General 
 Public License along with the `trix` python package or software that 
 includes it. If not, see: <https://www.gnu.org/licenses/>.
-
     
     The `trix` package is still in the "rough draft" stage. There
     may be many undiscovered bugs. There's no code in the package
     that is beyond the possibility of change.
     
-That said, there are currently many useful features that I feel are
-at least relatively stable. I hope this documentation will help make 
-them useful to you.
+That said, there are currently many useful features that should be
+at least somewhat stable, so this documentation is released in the
+hope that it may be of some use immediately.
 
 
 
@@ -61,7 +60,8 @@ features that don't exactly fall into any of the above categories.
  * [How to query the unicode database](https://github.com/justworx/trix/wiki/how-to-query-udata)
  * [How to use streams](https://github.com/justworx/trix/wiki/how-to-use-streams)
  * [How to use buffers](https://github.com/justworx/trix/wiki/how-to-use-buffer)
- * [How to use util.enchelp](https://github.com/justworx/trix/wiki/how-to-use-enchelp)
+
+[More How-To Docs](https://github.com/justworx/trix/wiki/how-to)
 
 
 
@@ -73,4 +73,5 @@ wiki markdown can be machine-processed for conversion to other formats
 and for extended "help" features.
 
 [Read more about trix documentation style](https://github.com/justworx/trix/wiki/style-guide)
+
 
