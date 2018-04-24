@@ -22,20 +22,18 @@ Alternately, `config` may be given as a file-based database's path
 with optional kwargs specifying the other params.
 
 ```python3
-    from trix.data.database import *
-    
-    # create and open a database
-    db = Database("simple.db")
-    db.open()
-		
-		# create the db structure
-		db.execute("create table Simple (aword)")
-		
-		# add a record
-		db.execute("insert into table
-    
-    # clean up
-    db.close()
+from trix.data.database import *
+
+db = Database("simple.db") # create and open a database
+db.open()
+
+db.execute("create table Simple (aword)") # create the db structure
+db.execute("insert into Simple values (?)", ['Hi!']) # add a record
+
+db.execute("select * from Simple").fetchall()
+
+# clean up
+db.close()
 ```
 
 
@@ -55,28 +53,28 @@ The benefit is in the "auto" and "sql" params. The example
 below may serve to give a rough idea of how this works.
 
 ```python3
-    from trix.data.database import *
-    
-    # create and open a database object with initialization queries
-    db = Database("test.db", auto=True, sql=dict(
-          create=["create table test(a,b,c)"],
-          op={'add':"insert into test values(?,?,?)"}
-        )
-      )
-    db.open()
-    
-    # add some records
-    db.con('insert into test values(1,2,3)') # the old way
-    db.opq('add', [4,5,6])                   # the new way
-    db.opq('add', [7,8,9])
-    
-    # select the records
-    c = db.execute('select * from test')
-    c.fetchone()
-    c.fetchall()
-    
-    # clean up
-    db.close()
+from trix.data.database import *
+
+# create and open a database object with initialization queries
+db = Database("test.db", auto=True, sql=dict(
+			create=["create table test(a,b,c)"],
+			op={'add':"insert into test values(?,?,?)"}
+		)
+	)
+db.open()
+
+# add some records
+db.con.execute('insert into test values(1,2,3)') # the old way
+db.opq('add', [4,5,6])                           # the new way
+db.opq('add', [7,8,9])
+
+# select the records
+c = db.execute('select * from test')
+c.fetchone()
+c.fetchall()
+
+# clean up
+db.close()
 
 ```
 
@@ -91,8 +89,11 @@ The "create" and "op" feature offer the benefit of removing query
 definitions from code. When placed in configuration files, a selection 
 of database management systems can be offered - one config file for
 each available DBMS. The end-user can then select from a list of 
-choices that best suit the environment on which your application will
-run.
+choices most suitable to their environment.
+
+Having "op" queries predefined means the various queries can also be
+tailored to the selected DBMS. Queries that work in one DBMS may fail
+in another; such customization may be important in many cases.
 
 
 
