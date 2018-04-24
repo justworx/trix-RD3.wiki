@@ -1,3 +1,4 @@
 
  * [How to use udata.query](https://github.com/justworx/trix/wiki/how-to-query-udata)
+ * [How to use util.enchelp](https://github.com/justworx/trix/wiki/how-to-use-enchelp)
 
