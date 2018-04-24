@@ -408,7 +408,7 @@ search in some ways while expanding it in others.
 
 
 
-# A Solution
+###### A Solution
 
 Finding a solution may take several steps, but don't give up!
 
