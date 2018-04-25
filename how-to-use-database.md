@@ -38,7 +38,7 @@ db.close()
 ```
 
 
-# Why use `Database`?
+#### Why use `Database`?
 
 Clearly, the use of the `Database` object is similar to that of the
 DB-API-2 object it wraps. There's an `execute` method, `commit` and
@@ -50,7 +50,7 @@ use. The `Database` class, when shipped with a correct set of config
 file, can allow for user-selection of the various database management 
 system such as sqlite3, mysql, etc...
 
-The benefit is in the "auto" and "sql" params. The example
+The benefit is in the "auto" and "sql" config params. The example
 below may serve to give a rough idea of how this works.
 
 ```python3
@@ -58,10 +58,10 @@ from trix.data.database import *
 
 # create and open a database object with initialization queries
 db = Database("test.db", auto=True, sql=dict(
-			create=["create table test(a,b,c)"],
-			op={'add':"insert into test values(?,?,?)"}
-		)
-	)
+      create=["create table test(a,b,c)"],
+      op={'add':"insert into test values(?,?,?)"}
+    )
+  )
 db.open()
 
 # add some records
@@ -80,23 +80,26 @@ db.close()
 ```
 
 
-# Config
+###### Config
 
 The "sql" keyword argument's dict is split into two parts:
  1. "create", for automatically creating a database on the first use
  2. "op", to store preconfigured queries for use by an application
 
-The "create" and "op" feature offer the benefit of removing query
+The "create" and "op" features offer the benefit of removing query
 definitions from code. When placed in configuration files, a selection 
 of database management systems can be offered - one config file for
-each available DBMS. The end-user can then select from a list of 
-choices most suitable to their environment.
+each available DBMS. End users can then select from a list of choices
+most suitable to their environment.
 
 Having "op" queries predefined means the various queries can also be
 tailored to the selected DBMS. Queries that work in one DBMS may fail
 in another; such customization may be important in many cases.
 
-
+The "auto" param makes sure the database exists while initializing. If
+`auto` is True and the specified database does not exist, then it will
+be created on the first call to open, using the specified "create"
+list of queries.
 
 
 
