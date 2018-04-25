@@ -34,6 +34,7 @@ db.execute("select * from Simple").fetchall()
 
 # clean up
 db.close()
+
 ```
 
 
