@@ -80,7 +80,7 @@ db.close()
 ```
 
 
-###### Config
+#### Database Config
 
 The "sql" keyword argument's dict is split into two parts:
  1. "create", for automatically creating a database on the first use
