@@ -24,7 +24,8 @@ actually easy to master. It allows data storage and access using any
 DB-API-2 dbms.
 
 The `udata` module provides access to additional unicode data that's
-not provided by python's `unicodedata` module.
+not provided by python's `unicodedata` module. See
+[How to use a database](https://github.com/justworx/trix/wiki/how-to-use-database)
 
 
 #### Chain, Param, and, Cursor
@@ -89,8 +90,13 @@ from trix.data.cursor import *
 c = Cursor(dict(a=1,b=9,c=4))
 c.fetch()
 
-# To manipulate data before yeilding, include a `use` callback.
-# The callback argument `p` is a Param object.
+```
+
+To manipulate data before yeilding, include a `use` callback.
+The callback argument `p` is a Param object.
+
+```python3
+from trix.data.cursor import *
 c = Cursor([['1','2'], ['3','4']], use=lambda p: p.join())
 print (c.fetch())
 c.fetch()
@@ -103,15 +109,21 @@ c.fetch()
 The `database.Database` class wraps DB-API 2.0 database access.
 
 Pass the constructor a config dict and/or kwargs with keys:
- - module: a db-api-2 module or module name (default: "sqlite3")
- - args  : arguments to be passed to the open() method.
- - path  : file path to the db file (if applicable); if included,
+ * module: a db-api-2 module or module name (default: "sqlite3")
+ * args  : arguments to be passed to the open() method.
+ * path  : file path to the db file (if applicable); if included,
            this value is prepended to args.
- - setup : A conf file containing 'create' and 'op' query dicts.
- - auto  : Bool; auto-init blank database if True.
+ * auto  : Bool; auto-init blank database if True.
+ * sql   : If auto is True, a config key "sql" must also exist 
+           with a dict value containing a "create" key with a 
+           list of sql statements that define the structure of
+           the database. This dict may also contain an "op" key
+           with a dict containing named sql queries that will be
+           triggered by the `Database.opq` and `Database.ops`
+           methods.
  
- Alternately, `config` may be a file-based database's path with
- optional kwargs specifying the other params.
+Alternately, `config` may be a file-based database's path with
+optional kwargs specifying the other params.
 
 
 ```python3
@@ -127,6 +139,10 @@ c.fetchone()
 c.fetchall()
 
 ```
+
+For more information, please see
+[How to use a database](https://github.com/justworx/trix/wiki/how-to-use-database)
+
 
 
 #### The `udata` Package
@@ -158,6 +174,7 @@ udata.bracket("[")
 udata.properties("c")
 
 ```
+
 
 
 ###### udata.query
@@ -196,74 +213,8 @@ udata.query(
 
 ```
 
-The complete list of property names is:
-
-    [
-      'char', 'c', 'block', 'bidi', 'bidirectional', 'bracket', 'cat', 
-      'category', 'num', 'numeric', 'dec', 'decimal', 'dig', 'digit',
-      'name', 'props', 'properties','bidiname','catname', 'ord'
-    ]
-
-Several of these are aliases (a space-saving measure for lambdas):
- - bidi = bidirectional
- - cat  = category
- - char = c
- - dec  = decimal
- - dig  = digit
- - num  = numeric
- - props = properties
-
-NOTE:
-Looking up "properties" is relatively slow, so it should be the last
-specified if there are more than one selection criteria in a 'where'
-callable. For example, if you're looking for characters with the
-"White_Space" property, you might check for a bidi value of "WS" 
-before checking that "White_Space" is in the properties list.
-
-```python3
-
-from trix.data.udata import *
-udata.query(
-	select='ord char bidi bidiname cat catname props',
-	where=lambda ci: ci.bidi=='WS' and 'White_Space' in ci.props
-)
-
-```
-
-If you have a specific set of characters you want to learn more about,
-use the 'text' keyword instead of 'blocks'.
-
-```python3
-from trix.data.udata import *
-udata.query(
-  text="/\\|", 
-  select="char bidi bidiname cat catname name props"
-)
-```
-
-This one looks for pattern syntax with bidi and cat like "/". Because
-neither blocks nor text is specified, it searches all characters.
-
-```python3
-from trix.data.udata import *
-udata.query(
-  select="block char bidi cat name props",
-  where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
-)
-
-```
-
-Look for every "SOLIDUS".
-
-```python3
-from trix.data.udata import *
-udata.query(
-  select="block ord char name props",
-  where=lambda c: "SOLIDUS" in c.name
-)
-
-```
-
+See [How to use udata.query](https://github.com/justworx/trix/wiki/how-to-query-udata)
+for much greater detail.
 
 
 
@@ -289,6 +240,9 @@ print(s.scanto('f'))
 
 The `Scanner` class scans unicode text. Its features may be helpful
 when parsing text.
+
+**NOTE**
+Scanner is under construction and will likely change significantly.
 
 To create a Scanner, pass an iterable that generates codepoints.
 
@@ -322,13 +276,15 @@ The `c` and `cc` properties returns a `charinfo` object, which
 providess a set of informative properties related to the codepoint it
 currently holds.
 
-Read the `charinfo` help for details.
-
 ```python3
 from trix.data.scan import *
 help(charinfo)
 
 ```
+
+See also, [How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
+
+
 
 ###### scanning codepoints
 
@@ -339,10 +295,14 @@ current codepoint.
 from trix.data.scan import *
 s = Scanner("Abc 123\n")
 
+s.c    # returns the charinfo object for the current (or first) item
+
 s.c.c  # returns 'A', the first codepoint 
 s.c.c  # keeps returning 'A' until the iterator advances
 s.cc.c # moves forward by one codepoint and return the new value
 s.c.c  # returns the current codepoint until the iterator advances
+
+s.char # an alias for s.c.c
 
 ```
 
@@ -362,12 +322,10 @@ following the last match.
 ```python3
 from trix.data.scan import *
 s = Scanner("Abc 123\n")
-s.ignore(lambda ci: ci.c in "Abc")
+s.ignore(lambda ci: ci.c in "Abc") # stops on the codepoint after 'c'
 
-# s.ignore stops on the next character that does NOT match the
-# callback function's criteria, so use 's.c' to access the charinfo.
-s.cc.c
-s.cc.c
+s.char # use s.c.c (or s.char) to see what that next codepoint is
+s.cc.c # then move forward normally
 
 ```
 
