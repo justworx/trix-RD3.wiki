@@ -23,11 +23,15 @@ keyword arguments as described above.
 
 ```python3
 from trix.data.udata import *
-udata.query(blocks=['Basic Latin', "Gothic"], where=lambda ci: ci.num != None)
+udata.query(
+  blocks=['Basic Latin', "Gothic"], 
+  where=lambda ci: ci.num != None
+)
 
 ```
 
-This example selects codepoints with a numeric value from the "Basic Latin" and "Gothic" blocks.
+The example above selects codepoints with a numeric value from the 
+"Basic Latin" and "Gothic" blocks.
 
     >>> from trix.data.udata import *
     >>> udata.query(blocks=['Basic Latin', "Gothic"], where=lambda ci: ci.num != None)
@@ -353,7 +357,7 @@ _‿⁀︴﹍﹎﹏＿
 
 
 
-###### More Difficult Codepoint Conquests
+#### More Difficult Codepoint Conquests
 
 Matching underscores, as shown above, is easy compared to matching
 commas. The comma shares bidi, cat, and property names with many other
@@ -531,4 +535,66 @@ codepoints mixed with commas.
 So the final result seems to be: Select codepoints with "COMMA" in the
 name and a category code of "Po".
 
+
+
+#### More Example Queries
+
+Here are a few more query examples.
+
+**Looking up properties**
+Looking up "properties" is relatively slow, so it should be the 
+last specified if there are more than one selection criteria in a 
+'where' callable. For example, if you're looking for characters 
+with the "White_Space" property, you might check for a bidi value 
+of "WS" before checking that "White_Space" is in the properties 
+list.
+
+```python3
+
+from trix.data.udata import *
+udata.query(
+	select='ord char bidi bidiname cat catname props',
+	where=lambda ci: ci.bidi=='WS' and 'White_Space' in ci.props
+)
+
+```
+
+
+**Looking for specific characters***
+If you have a specific set of characters you want to learn more about,
+use the 'text' keyword instead of 'blocks'.
+
+```python3
+from trix.data.udata import *
+udata.query(
+  text="/\\|", 
+  select="char bidi bidiname cat catname name props"
+)
+```
+
+** Narrowing searches**
+This one looks for pattern syntax with bidi and cat like "/". Because
+neither blocks nor text is specified, it searches all characters.
+
+```python3
+from trix.data.udata import *
+udata.query(
+  select="block char bidi cat name props",
+  where=lambda c: (c.bidi=='CS') and (c.cat=='Po')
+)
+
+```
+
+**Look for every "SOLIDUS"**
+Using the "name' property is often the right way to find what you're
+looking for.
+
+```python3
+from trix.data.udata import *
+udata.query(
+  select="block ord char name props",
+  where=lambda c: "SOLIDUS" in c.name
+)
+
+```
 
