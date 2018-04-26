@@ -103,6 +103,9 @@ c.fetch()
 
 ```
 
+For more information and examples, please see
+[How to use a cursor](https://github.com/justworx/trix/wiki/how-to-use-cursor)
+
 
 #### The `database` Module
 
