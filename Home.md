@@ -59,7 +59,9 @@ features that don't exactly fall into any of the above categories.
 
  * [How to query the unicode database](https://github.com/justworx/trix/wiki/how-to-query-udata)
  * [How to use streams](https://github.com/justworx/trix/wiki/how-to-use-streams)
- * [How to use buffer](https://github.com/justworx/trix/wiki/how-to-use-buffer)
+ * [How to use a buffer](https://github.com/justworx/trix/wiki/how-to-use-buffer)
+ * [How to use a cursor](https://github.com/justworx/trix/wiki/how-to-use-cursor)
+ * [How to use a database](https://github.com/justworx/trix/wiki/how-to-use-database)
 
 [More How-To Docs](https://github.com/justworx/trix/wiki/how-to)
 
