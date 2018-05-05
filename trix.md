@@ -97,8 +97,10 @@ four main areas:
 
 #### object creation
 
-The `trix` classmethods for creating objects - including modules, 
-values, and class instances of all kinds - is easy to use once you 
+The `trix` classmethods for creating objects, including modules, 
+values, and class instances of all kinds. Though intendended mainly
+for use internally within the `trix` pacakge code, it's perfectly 
+valid for use in other areas and is quite easy to use once you 
 understand the concepts.
 
 The `trix` package may reside at the root of the current working
@@ -159,11 +161,9 @@ trix.innerpath()
     @classmethod
     def module (cls, path):
 
-Returns a module given a string path. Specified module may be external
-to the package in which this class is defined.
-
-The given path must be a dot-separated string, the elements of which
-are package(s) starting with the root package, and a module.
+Returns a module given a string path. The given path must be a 
+dot-separated string describing any containing packages followed by
+the module name.
 
 ```python3
 
@@ -188,9 +188,9 @@ print (s)
     def nmodule (cls, innerPath):
 
 Returns a module given `innerPath`. Specified module must be inside
-this package. Again, the given path must be a dot-separated string, 
-starting with a sub-package within this package, followed by the
-module you intend to import.
+the `trix` package. The given path must be a dot-separated string, 
+starting with a sub-package within the `trix` package, followed by the
+path to the module you intend to import.
 
 ```python3
 
@@ -255,15 +255,17 @@ trix.create('str', "Hello, World!")
 
 Create and return an object specified by argument `innerPath`.
 The dot-separated path must start with the path to the desired
-module within this package (but NOT prefixed with the name of
-this package). It must consist solely of the name of a class 
-defined in the specified module. Eg, 'net.server.Server'.
+module within the `trix` package (but NOT prefixed with `trix`), and
+be followed by the name of a class within that module. For example,
+use 'net.server.Server' to create a `Server` object which is defined
+in the `net.server` module (which is contained in `trix`).
 
 Any additional arguments and keyword args will be passed to the
 class's constructor.
 
 The `ncreate()` method is used from within this package. For creation  
 of objects external to this package, use the `create()` method.
+
 
 ```python3
 import trix

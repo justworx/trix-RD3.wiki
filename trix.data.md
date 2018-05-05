@@ -63,8 +63,8 @@ c.split().call(c.v.insert, 2, 'NOT').join().v
 ###### Param
 
 The `Param` methods return calculated values rather than setting 
-`self.v`. Param objects include a __getitem__ method which may be used 
-when their values are dict-like or list-like, as well as comparison 
+`self.v`. Param objects include a `__getitem__` method which may be  
+used when their values are dict-like or list-like, comparison 
 and constants (true and false), evaluation methods such as `len()`,
 a list merging `merge` method that handles either append or insert
 (as is appropriate to the given args), and a `fn` method that executes
@@ -159,22 +159,15 @@ of unicode data.
 ```python3
 from trix.data.udata import *
 
-# block names
-all_block_names = udata.blocknames()
+all_block_names = udata.blocknames() # block names
 all_block_names[0]
 
-# dict with blocknames : range values
-block_info_dict = udata.blocks()
+block_info_dict = udata.blocks() # dict with blocknames : range values
 block_info_dict[all_block_names[0]]
 
-# the name of the block a character belongs to
-udata.block('c')
-
-# bracket information
-udata.bracket("[")
-
-# properties of a character
-udata.properties("c")
+udata.block('c')      # the name of the block a codepoint belongs to
+udata.bracket("[")    # bracket information
+udata.properties("c") # properties of a codepoint
 
 ```
 
@@ -187,7 +180,7 @@ The `udata.query()` method lets you query the unicode database for
 codepoints that match selection criteria. It's intended to help us 
 find the information we need to build efficient scanning methods.
 
-The idea is to select character info (eg., category, props, etc...) 
+The idea is to select codepoint info (eg., category, props, etc...) 
 matching keyword argument specifications.
 
 KWARGS:
@@ -285,7 +278,8 @@ help(charinfo)
 
 ```
 
-See also, [How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
+See also, 
+[How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
 
 
 
