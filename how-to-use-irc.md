@@ -105,8 +105,7 @@ For clarity, here's a complete bot configuration file, config.json
             },
             
             "info" : {
-              "plugin"  : "trix.net.irc.plugin.info.IRCInfo",
-              "logpath" : "~/.cache/trix/irclog/undernet.IRCInfo"
+              "plugin"  : "trix.net.irc.plugin.info.IRCInfo"
             },
             
             "irclog" : {
