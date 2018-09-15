@@ -111,14 +111,13 @@ For clarity, here's a complete bot configuration file, config.json
             
             "irclog" : {
               "plugin"  : "trix.net.irc.plugin.irclog.IRCLog",
-              "logpath" : "~/.cache/trix/irclog/undernet.log",
+              "logpath" : "~/.cache/trix/irclog/YOUR_LOG_NAME.log",
               "logendl" : "\n",
               "logtime" : 45
             },
             
             "command" : {
-              "plugin": "trix.net.irc.plugin.command.IRCCommand",
-              "users" : ["ninebits.users.undernet.org"]
+              "plugin": "trix.net.irc.plugin.command.IRCCommand"
             }
           }
         }
@@ -131,6 +130,9 @@ appropriate, then use the following code to start your bot:
 
 ```
 from trix.net.irc import *
-c = irc.client(config)
+c = irc.client("config.json")
 
 ```
+
+
+
