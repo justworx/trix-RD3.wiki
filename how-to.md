@@ -15,3 +15,6 @@
  * [How to add command handlers](https://github.com/justworx/trix/wiki/how-to-use-cline)
 
 
+#### Early Development Updates
+ * [How to use trix.net.irc](https://github.com/justworx/trix/wiki/how-to-use-irc)
+
