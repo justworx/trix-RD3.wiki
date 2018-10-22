@@ -214,6 +214,7 @@ for much greater detail.
 
 
 
+
 #### The `scan` Package
 
 The `data.scan` package defines the `Scanner` class, which provides a 
@@ -224,12 +225,14 @@ useful interface for working with strings of unicode text.
 from trix.data.scan import Scanner
 s = Scanner("Abcdefg!\n")
 
-print(s.c)
-print(s.cc)
+print(s.c)   # 'A'
+print(s.cc)  # 'b'
 
-print(s.scanto('f'))
+print(s.scanto('f')) # 'bcde'
 
 ```
+
+
 
 
 #### `Scanner`
@@ -237,56 +240,29 @@ print(s.scanto('f'))
 The `Scanner` class scans unicode text. Its features may be helpful
 when parsing text.
 
-**NOTE**
-Scanner is under construction and will likely change significantly.
-
 To create a Scanner, pass an iterable that generates codepoints.
 
-```python3
-from trix.data.scan import *
-s = Scanner("csv, 'foo, ok?', bar")
-
-```
 
 
 ###### properties
 
-The `Scanner` class provides two properties for accessing codepoints
+The `Scanner` class provides these properties for accessing data
 from the input iterator.
  
- 1. The `cc` property returns a charinfo object loaded with the next
-    codepoint from the iterable text given to the constructor.
+ 1. The `c` property, returns a `charinfo` object loaded with the 
+    current codepoint. See the "charinfo" section, below, for 
  
- 2. The `c` property, returns a charinfo object loaded with the 
-    current codepoint. However, if `next` has not yet been called
-    - that is, if the current codepoint is `None` - then `c` will 
-    call it automatically and return the first codepoint. Subsequent 
-    calls to `c` return the current codepoint.
+ 2. The `cc` property moves the pointer forward one character and
+    returns a `charinfo` object loaded with that codepoint. Calling
+    `cc` after the last character causes StopIteration to be raised.
+ 
+ 3. The `char` property returns the same unicode character as would
+    be returned by Scanner.c.c
+ 
+ 4. The `eof` property is set True when any method catches the
+    StopIteration exception. Once this happens, any further attempt 
+    to access the Scanner object's data will raise StopIteration.
 
-These methods may be called in any order.
-
-
-###### charinfo
-
-The `c` and `cc` properties returns a `charinfo` object, which  
-providess a set of informative properties related to the codepoint it
-currently holds.
-
-```python3
-from trix.data.scan import *
-help(charinfo)
-
-```
-
-See also, 
-[How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
-
-
-
-###### scanning codepoints
-
-The `charinfo` class provides the property `c`, which returns the 
-current codepoint.
 
 ```python3
 from trix.data.scan import *
@@ -304,43 +280,163 @@ s.char # an alias for s.c.c
 ```
 
 
-###### callback selection
-
-The root of the `Scanner` class functionality is in methods that rely
-on callback functions to scan through codepoints.
 
 
-###### ignore
+###### charinfo
 
-The `ignore` method passes all characters that match the criteria
-specified by a given callback executable. It stops on the codepoint
-following the last match.
+The `c` and `cc` properties return a `charinfo` object, which 
+provides a set of informative properties related to the codepoint it
+currently holds.
 
 ```python3
 from trix.data.scan import *
-s = Scanner("Abc 123\n")
-s.ignore(lambda ci: ci.c in "Abc") # stops on the codepoint after 'c'
-
-s.char # use s.c.c (or s.char) to see what that next codepoint is
-s.cc.c # then move forward normally
+help(charinfo)
 
 ```
 
+See also, 
+[How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
 
-###### collect
+
+
+
+###### scanning codepoints
+
+The `charinfo` class provides the property `c`, which returns the 
+current codepoint.
+
+
+
+
+###### callback selection
+
+The root of the `Scanner` class functionality is in methods that rely
+on callback functions to scan through codepoints. There are a variety
+of convenience methods that make use of the methods described here.
+
+The `ignore` method bypasses all characters that match the criteria
+specified by a given callback executable. It stops on the codepoint
+following the last match.
 
 The `collect` method collects all characters that match the criteria
 specified by a given callback executable. It stops on the codepoint
 following the last match.
 
 ```python3
-from trix.data.scan import *
-s = Scanner("Abc 123\n")
-s.collect(lambda ci: ci.cat in ['Ll', 'Lu', 'Nd'])
-s.ignore(lambda ci: ci.cat == 'Zs')
-s.collect(lambda ci: ci.cat in ['Ll', 'Lu', 'Nd'])
+
+#
+# test Scanner.collect / StopIteration
+#
+
+# import and create a scanner
+from trix.x.scan import *
+s = Scanner("Abc 123")
+
+# show that the first character is 'A'
+s.char
+
+# show that collecting numeric characters returns '' and does not 
+# advance the pointer (because the current character is not numeric).
+s.collect(lambda ci: ci.numeric)
+s.char
+
+# show that collecting alpha characters does advance the pointer - it
+# ends up on a ' ' space (the space directly after the previous alpha
+# character).
+s.collect(lambda ci: ci.alpha)
+s.char
+
+# move forward past the space and check the next character
+s.cc
+s.char
+
+# now collect the numeric characters (starting on the 
+# current character '1'...
+s.collect(lambda ci: ci.numeric)
+
+# check eof (it's True now)
+s.eof
+
+# show that since we've reached the end of data, calling
+# self.char (or in fact any methond) raises an exception.
+s.char
+
+
+#
+# Test Scanner.ignore / StopIteration
+#
+
+# import and create a scanner
+from trix.x.scan import *
+s = Scanner("Abc 123")
+
+# show that ignore will move past specified characters and will
+# leave the pointer on the next ' ' space.
+s.ignore(lambda ci: ci.alpha)
+s.char
+
+# show that ignoring spaces leaves the pointer on the '1'
+s.ignore(lambda ci: ci.space)
+s.char
+
+# show that ignoring all the characters to the end does NOT
+# cause StopIteration...
+s.ignore(lambda ci: ci.numeric)
+
+# check eof (it's True now)
+s.eof
+
+# Requesting data after the last character does raise StopIteration.
+s.char
 
 ```
+
+
+
+
+###### complex methods
+
+The `scanbidi` and `split` methods provide more complicated scans
+that rely on the scanning callbacks (and some of their wrappers) but
+don't fall under either category.
+
+The `scanbidi` method must start on a character that is either a
+quotation mark or a bidirectional character such as brackets or
+braces - something that has a beginning and an end - otherwise it
+will return None. The method ignores spaces and captures the entire
+segment of text, ending at the closing bracket or quote. It accounts
+for embedded brackets of the same character, only stopping when the
+opening bracket is closed.
+
+```
+Scanner('["Test", {"hello": "world"}]').scanbidi()
+```
+
+
+The `split` method uses `scanbidi` to capture bracketed or quoted
+sections of text so as to split text into the correct list, rather
+than relying only on some character to delimit items.
+
+```
+Scanner('["Test", {"hello": "world"}]').split()
+```
+
+
+
+
+###### cover methods
+
+Cover methods include:
+ * passend()   # continue past lineends to the start of next line
+ * passwhite() # pass all whitespace, stopping on next non-white char
+ 
+ * scandigits  # collect all numeric digits (from any unicode block!)
+ * scanid      # collect a series of identifier digits
+ * scanto      # scan to the given character; stop on following char
+ * scantoc     # scan to the next character that matches self.char
+
+
+
 
 
 
