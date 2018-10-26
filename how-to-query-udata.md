@@ -598,3 +598,26 @@ udata.query(
 
 ```
 
+
+
+#### Retrieving Query Result Objects
+
+Hopefully now the mechanism for generating the query results you need
+is clear, but you may want to retrieve this information as a list of
+lists rather than simply displaying it immediately in the terminal.
+
+Here's how:
+
+1. Create a ScanQuery object passing any required "text" and/or 
+   "blocks" specifiers as keyword arguments.
+2. Call the ScanQuery object's `query()` method passing any required
+   "select" and/or "where" keyword arguments.
+
+A list will be returned containing one list for each result.
+
+```python3
+from trix.data.udata.query import ScanQuery
+q = ScanQuery(text="1a2b3")
+r = q.query(where=lambda ci: ci.cat == 'Nd')
+print (r[0])
+```
