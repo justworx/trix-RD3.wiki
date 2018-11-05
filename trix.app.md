@@ -4,12 +4,13 @@
 The `trix.app` package is under construction and growing. It provides
 application-level service such as:
 
-  * Command line handlers
-  * Config reading/editing
+  * Command line handlers (cline)
+  * Config reading/editing with JConfig
   * Console (command-line) interactive user interface
   * Event classes
  	* Plugins
-  * Services
+
+
 
 
 ## trix.app.cline
@@ -23,6 +24,12 @@ from .app.cline import *
 if __name__ == '__main__':
 	cline.handle()
 ```
+
+The cline base class distributes commands entered from the command
+line to the cline subclass with a matching module name, so to add
+new commands for handling by trix, simply write a new cline handler
+and add it to the app.cline package.
+
 
 To list available commands try:
 
@@ -40,6 +47,8 @@ they were all packed into the __main__.py file.
 ```
 python3 -m trix help portscan
 ```
+
+
 
 
 
@@ -91,6 +100,9 @@ c.sel
 ```
 
 
+
+
+
 ## trix.app.console
 
 Console provides a (command-line) interactive user interface. Try
@@ -110,6 +122,9 @@ c.console()
 ```
 
 
+
+
+
 ## trix.app.event
 
 Events defined in the app package include:
@@ -121,6 +136,68 @@ Events defined in the app package include:
               dicts, and lists can be accepted as arguments.
 
 
+##### Event
+
+The constructor for the Event class accepts *a, as many args as 
+needed, and **k, as many keyword args as needed to handle processing
+of the event and creation of a reply.
+
+The Event class defines the following properties:
+
+* argc       : returns int, the number of arguments
+* argv       : returns a list of args as given
+* argvc      : returns list with all string args in uppercase
+* argvl      : returns list with all string args in lowercase
+* dict       : returns a dict showing all property name/values
+* error      : get/set
+* kwargs     : keyword args as given to the constructor
+* processtime: time in microseconds from event creation to reply
+* reply      : the event reply as set by the event handler
+* requesttime: the time (in microseconds) the event was created
+* replytime  : the time (in microseconds) the reply was set
+
+
+The Event class defines the following methods:
+
+`arg(i, default=None)`
+return arg at offset `i`, or default.
+
+`display()`
+display self.dict in JSON display format.
+
+
+##### TextEvent
+
+TextEvent's constructor accepts one argument: a line of text, which
+is split into arguments that are then passed directly to Event's 
+constructor. This is useful for processing events given as simple
+command line entries.
+
+TextEvent adds one additional property:
+* text - the line of text, as given to the constructor
+
+
+##### LineEvent
+
+The LineEvent constructor is also geared toward command line entries,
+but it's processing is more complex. Rather than simply splitting the
+text given to the constructor, LineEvent uses the `data.scan.Scanner`
+class to split lines so that "quoted text" and the representations of
+structures such as dict and list taken as individual arguments even
+if they contain spaces.
+
+    
+    >>> from trix.app.event.cli import *
+    >>> e = LineEvent("command {'dict': [1,2,3]}")
+    >>> e.argv[0]
+    'command'
+    >>> e.argv[1]
+    {'dict': [1, 2, 3]}
+    
+
+
+
+
 ## trix.app.plugin
 
 Plugins defined in the app package include:
@@ -128,15 +205,4 @@ Plugins defined in the app package include:
           such as f2c and c2f.
  * Dir  : Handles commands cd (change directory), ls (list), and
           path (list current directory)
-
-
-## trix.app.service
-
-Currently, the only available service is for database access that
-will work across threads. Some databases may not be able to handle
-threads and this will make it work. It's currently not really in 
-use and I'm currently really really sleepy. Maybe I'll document
-it later.
-
-
 
