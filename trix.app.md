@@ -97,6 +97,9 @@ c.sel
 c.rmv(0)
 c.sel
 
+# save the file in its current state
+c.save()
+
 ```
 
 
@@ -202,7 +205,11 @@ if they contain spaces.
 
 Plugins defined in the app package include:
  * Calc : Calulates equation results and temperature conversions 
-          such as f2c and c2f.
+          such as f2c and c2f. Also converts to and from b64, b32,
+          and b16 encoding. (Append d to the command to decode.) 
  * Dir  : Handles commands cd (change directory), ls (list), and
           path (list current directory)
+
+
+
 
