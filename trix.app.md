@@ -4,11 +4,11 @@
 The `trix.app` package is under construction and growing. It provides
 application-level service such as:
 
-  * Command line handlers (cline)
-  * Config reading/editing with JConfig
-  * Console (command-line) interactive user interface
-  * Event classes
- 	* Plugins
+* Command line handlers (cline)
+* Config reading/editing with JConfig
+* Console (command-line) interactive user interface
+* Event classes
+* Plugins
 
 
 
