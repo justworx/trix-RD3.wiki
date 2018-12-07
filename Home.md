@@ -25,7 +25,7 @@ hope that it may be of some use immediately.
 
 The `trix` package is organized into six subpackages:
 
-**[trix.app](https://github.com/justworx/trix/wiki/trix.app)**
+**[trix.app](trix.app)**
 The `trix.app` subpackage is new. It contains a plugin system for
 handling commands given on the command line. There's much more planned
 for `trix.app`, but that must come later.
